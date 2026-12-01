@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/inter-latin-wght.woff2') format('woff2');
+}
+
+/* Design tokens, taken from the Figma variables (color/*). */
+@theme {
+  --font-ui: 'Inter', 'Segoe UI', sans-serif;
+
+  --color-bg: #101010;
+  --color-panel: #151515;
+  --color-field: #0b0b0b;
+  --color-raise: #1b1b1b;
+  --color-ro: #131313;
+  --color-bar: #0f0f0f;
+  --color-titlebar: #121212;
+  --color-line: #333333;
+  --color-line2: #262626;
+  --color-text: #ececec;
+  --color-mute: #888888;
+  --color-accent: #ffcf31;
+  --color-ok: #5fd07a;
+  --color-danger: #ff6b5e;
+  --color-warn-line: #6b5a18;
+  --color-help: #555555;
+  --color-soft: #bbbbbb;
+
+  --radius-ctl: 7px;
+  --radius-box: 10px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  body {
+    font: 400 11px/normal var(--font-ui);
+    color: var(--color-text);
+    user-select: none;
+  }
+
+  input {
+    font: inherit;
+    user-select: text;
+  }
+
+  button {
+    font: inherit;
+    cursor: default;
+  }
+}

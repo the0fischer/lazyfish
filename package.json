@@ -1,0 +1,23 @@
+{
+  "name": "lazyfish-root",
+  "version": "1.3.0",
+  "private": false,
+  "license": "UNLICENSED",
+  "description": "LazyFish monorepo: Electron + React UI (app/) and AutoHotkey backend (backend/)",
+  "scripts": {
+    "setup": "pnpm --dir app install && node tools/fetch-ahk.js && node tools/gen-schema.js",
+    "dev": "node tools/dev.js",
+    "start": "pnpm --dir app run build:ui && pnpm --dir app run start",
+    "build": "node tools/build.js",
+    "build:compiled": "node tools/build.js --compile",
+    "build:dir": "node tools/build.js --dir",
+    "compile-backend": "node tools/compile-backend.js",
+    "fetch-ahk": "node tools/fetch-ahk.js",
+    "schema": "node tools/gen-schema.js",
+    "clean": "node tools/clean.js",
+    "lint": "pnpm --dir app run lint",
+    "test": "pnpm --dir app run test",
+    "typecheck": "pnpm --dir app run typecheck",
+    "format": "pnpm --dir app run format"
+  }
+}

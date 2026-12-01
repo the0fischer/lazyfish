@@ -1,0 +1,20 @@
+appId: com.lazyfish.app
+productName: LazyFish
+copyright: LazyFish
+directories:
+  output: ../build/electron
+asar: true
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+files:
+  - electron-dist/**
+  - dist-ui/**
+  - package.json
+win:
+  executableName: LazyFishApp
+  icon: ../images/fish-black.ico
+  target: dir

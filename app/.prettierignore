@@ -1,0 +1,4 @@
+dist-ui
+electron-dist
+node_modules
+pnpm-lock.yaml

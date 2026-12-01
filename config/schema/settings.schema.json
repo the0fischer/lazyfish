@@ -1,0 +1,971 @@
+{
+  "generatedFrom": "backend/src/app/startup/bootstrap/01_bootstrapPart.ahk",
+  "count": 135,
+  "sections": {
+    "General": [
+      "AutoLowerGraphics",
+      "AutoGraphicsDelay",
+      "AutoZoomInCamera",
+      "AutoZoomDelay",
+      "AutoEnableCameraMode",
+      "AutoCameraDelay",
+      "AutoLookDownCamera",
+      "AutoLookDelay",
+      "AutoBlurCamera",
+      "AutoBlurDelay",
+      "RestartDelay",
+      "HoldRodCastDuration",
+      "WaitForBobberDelay",
+      "NavigationKey",
+      "RodSlotKey",
+      "BagSlotKey",
+      "UnstickAfter"
+    ],
+    "Cast": [
+      "CastMode",
+      "PerfectGreenColor",
+      "PerfectWhiteColor",
+      "PerfectGreenTolerance",
+      "PerfectWhiteTolerance",
+      "PerfectFailTimeout",
+      "PerfectReleaseTiming",
+      "PerfectWaitCycles"
+    ],
+    "Shake": [
+      "ShakeMode",
+      "FishBarColorTolerance",
+      "ShakeAreaLeftPct",
+      "ShakeAreaRightPct",
+      "ShakeAreaTopPct",
+      "ShakeAreaBottomPct",
+      "NavigationShakeFailsafe",
+      "NavigationSpamDelay"
+    ],
+    "Minigame": [
+      "ControlMode",
+      "BarCalculationFailsafe",
+      "FishColor",
+      "BarLeftColor",
+      "BarRightColor",
+      "BarColorTolerance",
+      "ArrowColor",
+      "ArrowColorTolerance",
+      "StabilizerLoop",
+      "SideBarRatio",
+      "SideBarWaitMultiplier",
+      "SpecialRod",
+      "RemembranceMode",
+      "NoteColor",
+      "NoteColorTolerance",
+      "NoteBias",
+      "NoteRegionHeight",
+      "NoteHandoff",
+      "LullRadiusPct",
+      "LullPivotUp",
+      "LullLightLum",
+      "LullArmDelta",
+      "LullTrigPct",
+      "LullClearMs",
+      "LullMinDeg",
+      "ReelMinHold",
+      "ReelMinRelease",
+      "ManiaLead"
+    ],
+    "Rods": [
+      "TryhardBarColors",
+      "TryhardBarTol",
+      "TryhardFishColors",
+      "TryhardFishTol",
+      "TryhardTrackColors",
+      "TryhardTrackTol",
+      "CastboundBarColors",
+      "CastboundBarTol",
+      "CastboundFishColors",
+      "CastboundFishTol",
+      "CastboundTrackColors",
+      "CastboundTrackTol",
+      "HalibutPlayMinigame",
+      "SwClickSigns",
+      "SwFastClicks",
+      "SwRetryClicks",
+      "StellarBarColors",
+      "StellarBarTol",
+      "StellarFishColors",
+      "StellarFishTol",
+      "StellarHeadColors",
+      "StellarHeadTol",
+      "FairyKeyMs",
+      "RecordKeyMs"
+    ],
+    "Tuning": [
+      "StableRightMultiplier",
+      "StableRightDivision",
+      "StableLeftMultiplier",
+      "StableLeftDivision",
+      "UnstableRightMultiplier",
+      "UnstableRightDivision",
+      "UnstableLeftMultiplier",
+      "UnstableLeftDivision",
+      "RightAnkleBreakMultiplier",
+      "LeftAnkleBreakMultiplier",
+      "Kp",
+      "Kd",
+      "VelocitySmoothing",
+      "StoppingDistanceMultiplier"
+    ],
+    "Keeper": [
+      "KeeperAuto",
+      "KeeperEveryCatches",
+      "KeeperRecharges",
+      "KeeperRelicKey",
+      "KeeperInvKey",
+      "KeeperEnchantX",
+      "KeeperEnchantY",
+      "KeeperConfirmX",
+      "KeeperConfirmY",
+      "KeeperBetweenDelay",
+      "KeeperStepDelay",
+      "KeeperOpenDelay"
+    ],
+    "Aquarium": [
+      "AquariumAuto",
+      "AquariumEveryMin",
+      "AquariumFoodCount",
+      "AquariumMaxBuys",
+      "AquariumStepDelay",
+      "AquariumOpenDelay",
+      "AquariumScrollSteps"
+    ],
+    "Totem": [
+      "TotemAuto",
+      "TotemPollSec",
+      "TotemActDelay",
+      "TotemKeySundial",
+      "TotemKeyClearcast",
+      "TotemKeyTempest",
+      "TotemKeyWindset",
+      "TotemKeySmokescreen",
+      "TotemKeyEclipse",
+      "TotemKeyAurora",
+      "TotemKeyStarfall",
+      "TotemKeyShiny",
+      "TotemKeySparkling",
+      "TotemKeyMutation",
+      "TotemSel1",
+      "TotemSel2",
+      "TotemSel3"
+    ]
+  },
+  "fields": [
+    {
+      "section": "General",
+      "key": "AutoLowerGraphics",
+      "default": "true",
+      "type": "bool"
+    },
+    {
+      "section": "General",
+      "key": "AutoGraphicsDelay",
+      "default": "50",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "AutoZoomInCamera",
+      "default": "true",
+      "type": "bool"
+    },
+    {
+      "section": "General",
+      "key": "AutoZoomDelay",
+      "default": "50",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "AutoEnableCameraMode",
+      "default": "true",
+      "type": "bool"
+    },
+    {
+      "section": "General",
+      "key": "AutoCameraDelay",
+      "default": "5",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "AutoLookDownCamera",
+      "default": "true",
+      "type": "bool"
+    },
+    {
+      "section": "General",
+      "key": "AutoLookDelay",
+      "default": "200",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "AutoBlurCamera",
+      "default": "false",
+      "type": "bool"
+    },
+    {
+      "section": "General",
+      "key": "AutoBlurDelay",
+      "default": "50",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "RestartDelay",
+      "default": "1000",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "HoldRodCastDuration",
+      "default": "1000",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "WaitForBobberDelay",
+      "default": "1000",
+      "type": "num"
+    },
+    {
+      "section": "General",
+      "key": "NavigationKey",
+      "default": "\\",
+      "type": "str"
+    },
+    {
+      "section": "General",
+      "key": "RodSlotKey",
+      "default": "1",
+      "type": "str"
+    },
+    {
+      "section": "General",
+      "key": "BagSlotKey",
+      "default": "2",
+      "type": "str"
+    },
+    {
+      "section": "General",
+      "key": "UnstickAfter",
+      "default": "2",
+      "type": "num"
+    },
+    {
+      "section": "Cast",
+      "key": "CastMode",
+      "default": "Normal",
+      "type": "castmode"
+    },
+    {
+      "section": "Cast",
+      "key": "PerfectGreenColor",
+      "default": "0x60AA4A",
+      "type": "str"
+    },
+    {
+      "section": "Cast",
+      "key": "PerfectWhiteColor",
+      "default": "0xFFFEF3",
+      "type": "str"
+    },
+    {
+      "section": "Cast",
+      "key": "PerfectGreenTolerance",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Cast",
+      "key": "PerfectWhiteTolerance",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Cast",
+      "key": "PerfectFailTimeout",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Cast",
+      "key": "PerfectReleaseTiming",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Cast",
+      "key": "PerfectWaitCycles",
+      "default": "1",
+      "type": "num"
+    },
+    {
+      "section": "Shake",
+      "key": "ShakeMode",
+      "default": "Navigation",
+      "type": "shakemode"
+    },
+    {
+      "section": "Shake",
+      "key": "FishBarColorTolerance",
+      "default": "3",
+      "type": "num"
+    },
+    {
+      "section": "Shake",
+      "key": "ShakeAreaLeftPct",
+      "default": "21",
+      "type": "num"
+    },
+    {
+      "section": "Shake",
+      "key": "ShakeAreaRightPct",
+      "default": "79",
+      "type": "num"
+    },
+    {
+      "section": "Shake",
+      "key": "ShakeAreaTopPct",
+      "default": "25",
+      "type": "num"
+    },
+    {
+      "section": "Shake",
+      "key": "ShakeAreaBottomPct",
+      "default": "88",
+      "type": "num"
+    },
+    {
+      "section": "Shake",
+      "key": "NavigationShakeFailsafe",
+      "default": "30",
+      "type": "num"
+    },
+    {
+      "section": "Shake",
+      "key": "NavigationSpamDelay",
+      "default": "10",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "ControlMode",
+      "default": "Precision",
+      "type": "controlmode"
+    },
+    {
+      "section": "Minigame",
+      "key": "BarCalculationFailsafe",
+      "default": "60",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "FishColor",
+      "default": "0x434B5B",
+      "type": "str"
+    },
+    {
+      "section": "Minigame",
+      "key": "BarLeftColor",
+      "default": "0xF1F1F1",
+      "type": "str"
+    },
+    {
+      "section": "Minigame",
+      "key": "BarRightColor",
+      "default": "0xF1F1F1",
+      "type": "str"
+    },
+    {
+      "section": "Minigame",
+      "key": "BarColorTolerance",
+      "default": "3",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "ArrowColor",
+      "default": "0x848587",
+      "type": "str"
+    },
+    {
+      "section": "Minigame",
+      "key": "ArrowColorTolerance",
+      "default": "3",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "StabilizerLoop",
+      "default": "10",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "SideBarRatio",
+      "default": "0.8",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "SideBarWaitMultiplier",
+      "default": "4.5",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "SpecialRod",
+      "default": "None",
+      "type": "specialrod"
+    },
+    {
+      "section": "Minigame",
+      "key": "RemembranceMode",
+      "default": "Living",
+      "type": "remembrancemode"
+    },
+    {
+      "section": "Minigame",
+      "key": "NoteColor",
+      "default": "0xB2CFFF",
+      "type": "str"
+    },
+    {
+      "section": "Minigame",
+      "key": "NoteColorTolerance",
+      "default": "15",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "NoteBias",
+      "default": "100",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "NoteRegionHeight",
+      "default": "1000",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "NoteHandoff",
+      "default": "50",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "LullRadiusPct",
+      "default": "16",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "LullPivotUp",
+      "default": "26",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "LullLightLum",
+      "default": "90",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "LullArmDelta",
+      "default": "45",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "LullTrigPct",
+      "default": "10",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "LullClearMs",
+      "default": "100",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "LullMinDeg",
+      "default": "4",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "ReelMinHold",
+      "default": "200",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "ReelMinRelease",
+      "default": "200",
+      "type": "num"
+    },
+    {
+      "section": "Minigame",
+      "key": "ManiaLead",
+      "default": "45",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "TryhardBarColors",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "TryhardBarTol",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "TryhardFishColors",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "TryhardFishTol",
+      "default": "14",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "TryhardTrackColors",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "TryhardTrackTol",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "CastboundBarColors",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "CastboundBarTol",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "CastboundFishColors",
+      "default": "0x5522A3",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "CastboundFishTol",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "CastboundTrackColors",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "CastboundTrackTol",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "HalibutPlayMinigame",
+      "default": "true",
+      "type": "bool"
+    },
+    {
+      "section": "Rods",
+      "key": "SwClickSigns",
+      "default": "true",
+      "type": "bool"
+    },
+    {
+      "section": "Rods",
+      "key": "SwFastClicks",
+      "default": "false",
+      "type": "bool"
+    },
+    {
+      "section": "Rods",
+      "key": "SwRetryClicks",
+      "default": "false",
+      "type": "bool"
+    },
+    {
+      "section": "Rods",
+      "key": "StellarBarColors",
+      "default": "0x55446D",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "StellarBarTol",
+      "default": "26",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "StellarFishColors",
+      "default": "0xAFDAE8",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "StellarFishTol",
+      "default": "22",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "StellarHeadColors",
+      "default": "0xFFFFFF",
+      "type": "str"
+    },
+    {
+      "section": "Rods",
+      "key": "StellarHeadTol",
+      "default": "30",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "FairyKeyMs",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Rods",
+      "key": "RecordKeyMs",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "StableRightMultiplier",
+      "default": "2.1",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "StableRightDivision",
+      "default": "1.4",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "StableLeftMultiplier",
+      "default": "1.1",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "StableLeftDivision",
+      "default": "1.0",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "UnstableRightMultiplier",
+      "default": "2.4",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "UnstableRightDivision",
+      "default": "1.5",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "UnstableLeftMultiplier",
+      "default": "1.3",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "UnstableLeftDivision",
+      "default": "1.1",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "RightAnkleBreakMultiplier",
+      "default": "1",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "LeftAnkleBreakMultiplier",
+      "default": "0.9",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "Kp",
+      "default": "0.5",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "Kd",
+      "default": "0.3",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "VelocitySmoothing",
+      "default": "0.2",
+      "type": "num"
+    },
+    {
+      "section": "Tuning",
+      "key": "StoppingDistanceMultiplier",
+      "default": "3.0",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperAuto",
+      "default": "false",
+      "type": "bool"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperEveryCatches",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperRecharges",
+      "default": "1",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperRelicKey",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperInvKey",
+      "default": "g",
+      "type": "str"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperEnchantX",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperEnchantY",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperConfirmX",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperConfirmY",
+      "default": "0",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperBetweenDelay",
+      "default": "2000",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperStepDelay",
+      "default": "100",
+      "type": "num"
+    },
+    {
+      "section": "Keeper",
+      "key": "KeeperOpenDelay",
+      "default": "100",
+      "type": "num"
+    },
+    {
+      "section": "Aquarium",
+      "key": "AquariumAuto",
+      "default": "false",
+      "type": "bool"
+    },
+    {
+      "section": "Aquarium",
+      "key": "AquariumEveryMin",
+      "default": "63",
+      "type": "num"
+    },
+    {
+      "section": "Aquarium",
+      "key": "AquariumFoodCount",
+      "default": "12",
+      "type": "num"
+    },
+    {
+      "section": "Aquarium",
+      "key": "AquariumMaxBuys",
+      "default": "8",
+      "type": "num"
+    },
+    {
+      "section": "Aquarium",
+      "key": "AquariumStepDelay",
+      "default": "320",
+      "type": "num"
+    },
+    {
+      "section": "Aquarium",
+      "key": "AquariumOpenDelay",
+      "default": "1500",
+      "type": "num"
+    },
+    {
+      "section": "Aquarium",
+      "key": "AquariumScrollSteps",
+      "default": "14",
+      "type": "num"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemAuto",
+      "default": "false",
+      "type": "bool"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemPollSec",
+      "default": "20",
+      "type": "num"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemActDelay",
+      "default": "2500",
+      "type": "num"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeySundial",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyClearcast",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyTempest",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyWindset",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeySmokescreen",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyEclipse",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyAurora",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyStarfall",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyShiny",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeySparkling",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemKeyMutation",
+      "default": "",
+      "type": "str"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemSel1",
+      "default": "Aurora",
+      "type": "totemsel"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemSel2",
+      "default": "None",
+      "type": "totemsel"
+    },
+    {
+      "section": "Totem",
+      "key": "TotemSel3",
+      "default": "None",
+      "type": "totemsel"
+    }
+  ]
+}

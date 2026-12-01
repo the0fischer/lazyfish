@@ -1,0 +1,16 @@
+{
+  "window": {
+    "width": 502,
+    "height": 308,
+    "scale": 2,
+    "frame": false,
+    "transparent": true,
+    "resizable": false,
+    "backgroundColor": "#00000000"
+  },
+  "backend": {
+    "mode": "auto",
+    "requestTimeoutMs": 8000,
+    "restartOnCrash": true
+  }
+}
