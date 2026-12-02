@@ -73,7 +73,7 @@ if (SpecialRod = "Darkheart" or SpecialRod = "Pinions Aria" or SpecialRod = "Lul
 	CmList := "Lines"
 else if (SpecialRod = "Remembrance")
 	CmList := "Lines|Precision"
-else if (SpecialRod = "MiguRod" or SpecialRod = "Halibut Harpoon" or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker")
+else if (SpecialRod = "MiguRod" or SpecialRod = "Halibut Harpoon" or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker" or SpecialRod = "Xorcist")
 	CmList := "Precision"
 else if (SpecialRod = "Requiem" or SpecialRod = "Bellona's Waraxe" or SpecialRod = "Dreambreaker"
 	or SpecialRod = "Verdant Oath")

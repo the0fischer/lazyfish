@@ -75,6 +75,8 @@ return
 
 
 BarMinigameOver:
+if (SpecialRod = "Xorcist")
+	XorLog("minigame over: " . MgOverWhy)
 if (SwPressK)
 	SwPressEnd()
 SwWantK := 0

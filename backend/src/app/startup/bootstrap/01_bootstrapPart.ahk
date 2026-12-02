@@ -3,7 +3,7 @@
 #SingleInstance Force
 #MaxThreadsPerHotkey 2
 
-DFBetaVersion := "1.3.0"
+DFBetaVersion := "1.3.1"
 
 setkeydelay, -1
 setmousedelay, -1

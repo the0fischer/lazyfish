@@ -3,6 +3,7 @@ RestartMacro:
 
 if (!MacroRunning)
 	goto Idle
+XorLogT("cycle", "cycle: rod=[" . SpecialRod . "] mode=" . ControlMode . " shake=" . ShakeMode . " window=" . WindowWidth . "x" . WindowHeight, 3000)
 
 if (SwPressK)
 	SwPressEnd()

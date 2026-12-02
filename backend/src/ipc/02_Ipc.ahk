@@ -218,6 +218,8 @@ IpcSet(key, value) {
 		}
 	else
 		IpcSetVar(key, value)
+	if (key = "SpecialRod")
+		XorLog("set SpecialRod=[" . value . "] now=[" . IpcGetVar("SpecialRod") . "]")
 	if (isExtra)
 		{
 		d := IpcExtra[key]

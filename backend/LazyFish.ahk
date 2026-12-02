@@ -1,4 +1,4 @@
-; LazyFish BETA 1.3.0 -- entry point. Modules are included in original source order.
+; LazyFish BETA 1.3.1 -- entry point. Modules are included in original source order.
 
 #Include %A_ScriptDir%\src\app\startup\bootstrap\01_bootstrapPart.ahk
 #Include %A_ScriptDir%\src\app\startup\state\_index.ahk
@@ -29,6 +29,8 @@
 #Include %A_ScriptDir%\src\rods\keys\input\01_RodNow.ahk
 #Include %A_ScriptDir%\src\rods\fairy\track\_index.ahk
 #Include %A_ScriptDir%\src\rods\recordbreaker\ring\_index.ahk
+#Include %A_ScriptDir%\src\rods\xorcist\rmb\_index.ahk
+#Include %A_ScriptDir%\src\rods\xorcist\scan\_index.ahk
 #Include %A_ScriptDir%\src\rods\fairy\lines\_index.ahk
 #Include %A_ScriptDir%\src\rods\halibut\bar\01_HalibutBarScan.ahk
 #Include %A_ScriptDir%\src\rods\tryhard\scan\_index.ahk

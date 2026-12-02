@@ -9,6 +9,8 @@ else
 goto BarMinigame2
 
 BarPrecisionControl:
+if (SpecialRod = "Xorcist")
+	XorLogT("steer", "steer fish=" . Round(FishX) . " bar=" . Round(RunLeft) . "+" . Round(RunWidth) . " track=" . Round(TrackLeft) . "-" . Round(TrackRight) . " down=" . PrecisionDown, 400)
 
 if (!FoundBar)
 	{
@@ -25,7 +27,7 @@ if (!FoundBar)
 			WantDown := false
 		goto PrecisionApply
 		}
-	if (SpecialRod = "Remembrance" or SpecialRod = "MiguRod" or SpecialRod = "Halibut Harpoon" or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker")
+	if (SpecialRod = "Remembrance" or SpecialRod = "MiguRod" or SpecialRod = "Halibut Harpoon" or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker" or SpecialRod = "Xorcist")
 		{
 		gosub, PrecisionRelease
 		goto BarMinigame2

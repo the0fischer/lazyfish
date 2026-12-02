@@ -36,7 +36,7 @@ if (SpecialRod = "Requiem" or SpecialRod = "Darkheart" or SpecialRod = "Lullaby"
 	ControlMode := "Lines"
 if (SpecialRod = "Remembrance")
 	ControlMode := "Lines"
-if (SpecialRod = "MiguRod" or SpecialRod = "Halibut Harpoon" or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker")
+if (SpecialRod = "MiguRod" or SpecialRod = "Halibut Harpoon" or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker" or SpecialRod = "Xorcist")
 	ControlMode := "Precision"
 gosub, ApplyNoRodPreset
 if (SpecialRod = "Halibut Harpoon")

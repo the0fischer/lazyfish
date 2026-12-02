@@ -9,7 +9,7 @@ LayoutMinigame() {
 		vis.Push("remem")
 	if (SpecialRod = "Pinions Aria")
 		vis.Push("notes")
-	else if ((ControlMode != "Lines" or SpecialRod = "Remembrance") and SpecialRod != "Tryhard Rod" and SpecialRod != "Stellarwave Melody")
+	else if ((ControlMode != "Lines" or SpecialRod = "Remembrance") and SpecialRod != "Tryhard Rod" and SpecialRod != "Stellarwave Melody" and SpecialRod != "Xorcist")
 		vis.Push("colors")
 	if (SpecialRod = "Stellarwave Melody")
 		{

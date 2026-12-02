@@ -1,8 +1,9 @@
 node_modules/
-dist/
-build/
+# anchored to the repo root: a bare "build/" or "release/" also hid source folders such as backend/src/gui/sections/*/build/ and backend/src/cast/perfect/release/
+/dist/
+/build/
 app/dist-ui/
-data/
+/data/
 *.bak
 .env
 .env.*
@@ -13,5 +14,5 @@ dev-log.txt
 .claude/
 figma-remotes.txt
 app/electron-dist/
-release/
+/release/
 dist-locked/

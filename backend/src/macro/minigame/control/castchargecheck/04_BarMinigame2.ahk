@@ -27,6 +27,8 @@ if (SpecialRod = "Black Fairy" or SpecialRod = "Recordbreaker")
 	else
 		RbStep(RodNowC / QpcFreq)
 	}
+if (SpecialRod = "Xorcist")
+	XorcistStep()
 if (SpecialRod != "Tranquility" and SpecialRod != "Lullaby" and SpecialRod != "Stellarwave Melody" and UiEdgeTick() = "gone")
 	{
 	MgOverWhy := "uigone"
@@ -137,7 +139,7 @@ if (FoundBar and (SpecialRod = "None" or SpecialRod = "Splitbranch Twig" or Spec
 	}
 LineSeen := FishLineVisible()
 if (!FoundBar and !LineSeen and SpecialRod != "Remembrance" and SpecialRod != "MiguRod" and SpecialRod != "Halibut Harpoon"
-	and SpecialRod != "Tryhard Rod" and SpecialRod != "Stellarwave Melody" and SpecialRod != "Recordbreaker")
+	and SpecialRod != "Tryhard Rod" and SpecialRod != "Stellarwave Melody" and SpecialRod != "Recordbreaker" and SpecialRod != "Xorcist")
 	LineSeen := (FindArrowX() >= 0)
 if (!FoundBar and !LineSeen)
 	{

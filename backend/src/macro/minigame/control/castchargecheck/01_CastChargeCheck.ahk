@@ -71,6 +71,11 @@ DbInv := false
 if (SpecialRod = "Stellarwave Melody" and ShakeMode == "Disabled")
 	SwFightReset()
 UiEdgeReset()
+if (SpecialRod = "Xorcist")
+	{
+	XorReset()
+	XorLog("minigame entered (ControlMode " . ControlMode . ")")
+	}
 BarColRing := []
 BarColT := 0
 RemBarRing := []

@@ -8,31 +8,6 @@ import { Box, Lines, Note } from '../components/Layout'
 import { cn } from '../lib/cn'
 import ColorManager from './ColorManager'
 
-const RODS = [
-  'None',
-  'Pinions Aria',
-  'Requiem',
-  'Darkheart',
-  "Bellona's Waraxe",
-  'Dreambreaker',
-  'Tranquility',
-  'Noiseform',
-  'Verdant Oath',
-  'Lullaby',
-  'Castbound',
-  'Remembrance',
-  'MiguRod',
-  'Halibut Harpoon',
-  'Splitbranch Twig',
-  'Tryhard Rod',
-  'Stellarwave Melody',
-  'Black Fairy',
-  'Recordbreaker',
-]
-
-const ROD_HELP =
-  'Extra behaviour for rods with their own mechanics; always use the default rod skin because other skins change how the bar looks and break detection. Choosing a rod sets the Detection mode and loads its recommended colours. Splitbranch Twig clicks one of two fish when asked; Stellarwave Melody clicks zodiac signs.'
-
 const DETECT_HELP =
   "Precision looks at the bar every frame and tracks how fast the fish is moving, so it aims where the fish is going; almost no tuning needed. Lines reads the bar's edges instead of matching colours, so colours don't need picking. Manual is the older steering with many tuning numbers."
 
@@ -82,7 +57,7 @@ function Setup() {
     await useBackendStore.getState().refresh()
   }
   const showColours =
-    !['Pinions Aria', 'Tryhard Rod', 'Stellarwave Melody'].includes(rod) &&
+    !['Pinions Aria', 'Tryhard Rod', 'Stellarwave Melody', 'Xorcist'].includes(rod) &&
     (mode !== 'Lines' || rod === 'Remembrance')
   const manual = mode === 'Manual'
 
@@ -94,13 +69,6 @@ function Setup() {
           label="Detection mode"
           options={['Manual', 'Precision', 'Lines']}
           help={DETECT_HELP}
-        />
-        <S
-          k="SpecialRod"
-          label="Special rod (use default skin)"
-          options={RODS}
-          className="w-[150px]"
-          help={ROD_HELP}
         />
       </Box>
 

@@ -3,7 +3,7 @@ GetFishPos() {
 	global FishBarColorTolerance, LastFishX, CaptureW, CaptureH, FishBarLeft, FishColor, BarScanRow
 	global RelLock, SpecialRod, PinFishX, ControlMode, LineFishX, NoiseFishX, CastFishX, RemTargetX, MiguFishX, HaliFishX
 	global TryFishX, SwFishX, SwFishHeld
-	global RbFishX
+	global RbFishX, XorFishX
 	if (SpecialRod = "Recordbreaker")
 		{
 		RbReelScan()
@@ -41,6 +41,11 @@ GetFishPos() {
 		if (MiguScan())
 			return MiguFishX
 		return -1
+		}
+	if (SpecialRod = "Xorcist")
+		{
+		XorScan()
+		return XorFishX
 		}
 	if (SpecialRod = "Tryhard Rod")
 		{

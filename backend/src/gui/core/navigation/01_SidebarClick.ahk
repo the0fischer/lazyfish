@@ -81,10 +81,12 @@ ProfCycle(step) {
 }
 
 StatusSay(txt) {
-	global StatusLast, IpcMode, IpcStatusText
+	global StatusLast, IpcMode, IpcStatusText, SpecialRod
 	if (txt = StatusLast)
 		return
 	StatusLast := txt
+	if (SpecialRod = "Xorcist")
+		XorLog("status: " . txt)
 	if (IpcMode)
 		{
 		IpcStatusText := txt

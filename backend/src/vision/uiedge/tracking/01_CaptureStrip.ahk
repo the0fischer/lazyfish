@@ -118,7 +118,9 @@ TrackEdgesVisible() {
 }
 
 UiStartGate() {
-	global UiPhantomT, QpcFreq, UiEdgesKnownGood
+	global UiPhantomT, QpcFreq, UiEdgesKnownGood, SpecialRod
+	if (SpecialRod = "Xorcist")
+		return true
 	if (TrackEdgesVisible())
 		{
 		UiPhantomT := 0
@@ -165,8 +167,11 @@ UiEdgeReset() {
 }
 
 UiEdgeStart() {
+	global SpecialRod
 	global UiState, UiLearnT, UiLearnN, UiAccT, UiAccB, UiGoneT, UiGreenT, UiEdgeOn, UiFightT0
 	UiEdgeReset()
+	if (SpecialRod = "Xorcist")
+		return
 	if (!UiEdgeOn)
 		{
 		UiState := 3

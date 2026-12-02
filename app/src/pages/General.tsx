@@ -1,9 +1,35 @@
 import { useEffect, useState } from 'react'
 import { useBackendStore } from '../bridge/store'
 import { Checkbox, Help } from '../components/Controls'
-import { N, NumField, T, useFlag, useStr } from '../components/Fields'
+import { N, NumField, S, T, useFlag, useStr } from '../components/Fields'
 import { Box, Row } from '../components/Layout'
 import { cn } from '../lib/cn'
+
+const RODS = [
+  'None',
+  'Pinions Aria',
+  'Requiem',
+  'Darkheart',
+  "Bellona's Waraxe",
+  'Dreambreaker',
+  'Tranquility',
+  'Noiseform',
+  'Verdant Oath',
+  'Lullaby',
+  'Castbound',
+  'Remembrance',
+  'MiguRod',
+  'Halibut Harpoon',
+  'Splitbranch Twig',
+  'Tryhard Rod',
+  'Stellarwave Melody',
+  'Black Fairy',
+  'Recordbreaker',
+  'Xorcist',
+]
+
+const ROD_HELP =
+  'Extra behaviour for rods with their own mechanics; always use the default rod skin because other skins change how the bar looks and break detection. Choosing a rod sets the Detection mode and loads its recommended colours. Splitbranch Twig clicks one of two fish when asked; Stellarwave Melody clicks zodiac signs; Xorcist right-clicks when its RMB prompt appears.'
 
 const MODIFIERS = ['Control', 'Alt', 'Shift', 'Meta']
 const NAMED: Record<string, string> = {
@@ -85,6 +111,8 @@ export default function General() {
   const set = useBackendStore((s) => s.set)
   const [clash, setClash] = useState(false)
   const perfect = useStr('CastMode') === 'Perfect'
+  const rod = useStr('SpecialRod')
+  const [rodsOn, setRodsOn] = useState(rod !== 'None')
   const needsUi = [useFlag('TotemAuto'), useFlag('AquariumAuto'), useFlag('KeeperAuto')].some(Boolean)
 
   const capture = (which: 'start' | 'reload' | 'stop', key: string) => {
@@ -161,6 +189,21 @@ export default function General() {
           label="Auto-blur camera"
           help="Turns camera blur on."
         />
+      </Box>
+
+      <Box icon="title-setup" title="Special Rods">
+        <Row label="Enable special rod">
+          <Checkbox
+            checked={rodsOn}
+            onChange={(v) => {
+              setRodsOn(v)
+              if (!v) void set('SpecialRod', 'None')
+            }}
+          />
+        </Row>
+        {rodsOn && (
+          <S k="SpecialRod" label="Special rod (use default skin)" options={RODS} className="w-[150px]" help={ROD_HELP} />
+        )}
       </Box>
 
       <Box icon="title-recovery" title="Recovery">

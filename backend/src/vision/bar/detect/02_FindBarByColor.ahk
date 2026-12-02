@@ -156,7 +156,7 @@ MinigameVisible(minRun) {
 	global CaptureW, BarRowAgreement, RunWidth, BarLeftColor, BarRightColor, SpecialRod
 	global RunLeft, VgBarL, VgBarW
 	if (SpecialRod = "Castbound" or SpecialRod = "Remembrance" or SpecialRod = "MiguRod" or SpecialRod = "Halibut Harpoon"
-		or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker")
+		or SpecialRod = "Tryhard Rod" or SpecialRod = "Stellarwave Melody" or SpecialRod = "Recordbreaker" or SpecialRod = "Xorcist")
 		return BarPresent()
 	if (SpecialRod = "Verdant Oath")
 		{

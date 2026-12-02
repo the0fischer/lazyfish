@@ -2,12 +2,14 @@
 FishLineVisible() {
 	global pCaptureBits, CaptureW, CaptureH, FishColor, FishBarColorTolerance, BarScanRow
 	global ControlMode, LineFishSeen, SpecialRod, CastFishX, RemWhiteX, MiguFishX, HaliFishX, TryFishX, SwFishX
-	global RbFishX
+	global RbFishX, XorFishX
 	if (SpecialRod = "Recordbreaker")
 		{
 		RbReelScan()
 		return (RbFishX >= 0)
 		}
+	if (SpecialRod = "Xorcist")
+		return (XorScan() and XorFishX >= 0)
 	if (SpecialRod = "Stellarwave Melody")
 		return (SwScan() and SwFishX >= 0)
 	if (SpecialRod = "Castbound")

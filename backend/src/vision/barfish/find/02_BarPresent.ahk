@@ -4,7 +4,7 @@ BarPresent() {
 	global BarLeftColor, BarRightColor, BarScanRow, RelLock, SpecialRod, PinFishX
 	global ControlMode, LineBarL, LineBarW, RunLeft, RunWidth, LineFishSeen, NoiseBarL, NoiseBarW
 	global BarWidthTrusted, CastBarL, CastBarW, RemBarL, RemBarW, MiguBarL, MiguBarW, HaliBarL, HaliBarW
-	global VgBarL, VgBarW, TryBarL, TryBarW, SwFound, SwBarL, SwBarW
+	global VgBarL, VgBarW, TryBarL, TryBarW, SwFound, SwBarL, SwBarW, XorBarL, XorBarW
 	BarWidthTrusted := true
 	if (SpecialRod = "Stellarwave Melody")
 		{
@@ -82,6 +82,16 @@ BarPresent() {
 			{
 			RunLeft := RbBarL
 			RunWidth := RbBarW
+			return true
+			}
+		return false
+		}
+	if (SpecialRod = "Xorcist")
+		{
+		if (XorScan())
+			{
+			RunLeft := XorBarL
+			RunWidth := XorBarW
 			return true
 			}
 		return false
