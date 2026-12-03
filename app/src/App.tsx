@@ -7,6 +7,7 @@ import { BackendBadge } from './components/BackendBadge'
 import { Dialogs } from './components/Dialogs'
 import { RobloxBadge } from './components/RobloxBadge'
 import { RunningBadge } from './components/RunningBadge'
+import { UpdateBadge } from './components/UpdateBadge'
 import { Scroll } from './components/Layout'
 import { TabStrip } from './components/TabStrip'
 import { WindowFrame } from './components/WindowFrame'
@@ -39,7 +40,7 @@ const BACKEND_MSG: Record<string, string> = {
 
 export default function App() {
   useBackendInit()
-  const { connection, running, notice, clearNotice, roblox } = useBackendStore()
+  const { connection, running, notice, clearNotice, roblox, update } = useBackendStore()
   const page = useUi((s) => s.page)
   const sub = useUi((s) => s.sub)
   const view = useUi((s) => s.view)
@@ -81,6 +82,7 @@ export default function App() {
       {!ready && <BackendBadge text={BACKEND_MSG[connection] ?? 'Backend unavailable.'} />}
       {roblox === false && <RobloxBadge />}
       {showRunning && <RunningBadge />}
+      {update && <UpdateBadge update={update} />}
     </>
   )
 }

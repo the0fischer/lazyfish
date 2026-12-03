@@ -1,10 +1,13 @@
 import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import type { IpcMainEvent, IpcMainInvokeEvent } from 'electron'
+import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Backend, type BackendMessage } from './backend'
 import { validBackendRequest } from './ipcSecurity'
 import { readAppConfig, resolvePaths } from './paths'
+import { RELEASES_URL, checkForUpdate, installUpdate, type UpdateState } from './update'
 import { watchRoblox } from './roblox'
 
 const paths = resolvePaths()
@@ -18,6 +21,8 @@ const BADGE_SPACE = 40
 let robloxOpen: boolean | null = null
 let runningBadge = false
 let backendBadge = false
+// newer release found on GitHub (and how far installing it has got), or null
+let update: UpdateState | null = null
 
 function allowedRendererUrl(raw: string) {
   try {
@@ -37,7 +42,7 @@ function trustedSender(event: IpcMainEvent | IpcMainInvokeEvent) {
 function applyRoblox() {
   if (!win) return
   const w = config.window
-  const badges = (robloxOpen === false ? 1 : 0) + (runningBadge ? 1 : 0) + (backendBadge ? 1 : 0)
+  const badges = (robloxOpen === false ? 1 : 0) + (runningBadge ? 1 : 0) + (backendBadge ? 1 : 0) + (update ? 1 : 0)
   win.setContentSize(w.width * w.scale, (w.height + badges * BADGE_SPACE) * w.scale)
   if (robloxOpen !== null) win.webContents.send('lf:event', { type: 'roblox', open: robloxOpen })
 }
@@ -129,6 +134,7 @@ ipcMain.handle('lf:info', (e) => {
     backendState: backend.state,
     dataDir: paths.dirs.data,
     roblox: robloxOpen,
+    update,
   }
 })
 
@@ -170,11 +176,39 @@ ipcMain.handle('lf:github', (e) => {
   if (trustedSender(e)) void shell.openExternal('https://github.com/the0fischer/lazyfish')
 })
 
+// Click on the update badge: packaged builds download + install + restart; a dev checkout just opens the releases page.
+ipcMain.handle('lf:installUpdate', async (e) => {
+  if (!trustedSender(e) || !update || update.stage === 'downloading' || update.stage === 'installing') return
+  if (!app.isPackaged) return void shell.openExternal(RELEASES_URL)
+  const setStage = (s: Omit<UpdateState, 'version'>) => {
+    update = { version: update?.version ?? '', ...s }
+    broadcast('lf:event', { type: 'update', ...update })
+  }
+  try {
+    await installUpdate(app.getVersion(), paths.root, setStage)
+    app.quit() // the helper waits for us, swaps the files and starts the launcher again
+  } catch (err) {
+    fs.appendFileSync(path.join(os.tmpdir(), 'lazyfish-update.log'), `${new Date().toISOString().slice(0, 19)} app: update failed: ${String(err)}
+`)
+    setStage({ stage: 'failed', error: err instanceof Error ? err.message : String(err) })
+  }
+})
+
 ipcMain.handle('lf:openData', (e) => trustedSender(e) ? shell.openPath(paths.dirs.data) : '')
+
+async function pollUpdate() {
+  const v = await checkForUpdate(app.getVersion())
+  if (!v || update) return
+  update = { version: v, stage: 'available' }
+  applyRoblox()
+  broadcast('lf:event', { type: 'update', ...update })
+}
 
 void app.whenReady().then(() => {
   createWindow()
   backend.start()
+  void pollUpdate()
+  setInterval(() => void pollUpdate(), 6 * 60 * 60 * 1000)
   watchRoblox((open) => {
     robloxOpen = open
     applyRoblox()

@@ -21,6 +21,14 @@ export interface BackendError {
   error: string
 }
 
+/** A newer release and how far installing it has got. */
+export interface UpdateState {
+  version: string
+  stage: 'available' | 'downloading' | 'installing' | 'failed'
+  percent?: number
+  error?: string
+}
+
 export type BackendEvent =
   | { type: 'backend'; state: string; error?: string; code?: number }
   | { type: 'ready'; version: string; ipc: number }
@@ -29,6 +37,7 @@ export type BackendEvent =
   | { type: 'notice'; text: string }
   | { type: 'saved' }
   | { type: 'roblox'; open: boolean }
+  | ({ type: 'update' } & UpdateState)
   | { type: 'log'; text: string }
 
 export type ConnectionState =
@@ -42,4 +51,5 @@ export interface AppInfo {
   dataDir: string
   /** null until the first Roblox check finished */
   roblox: boolean | null
+  update: UpdateState | null
 }

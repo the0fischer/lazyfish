@@ -4,6 +4,9 @@ import fs from 'node:fs'
 import readline from 'node:readline'
 import type { BackendConfig, Paths } from './paths'
 
+// `--dev` on the command line (or LAZYFISH_DEV=1, set by `pnpm dev`) starts the backend with its dev console.
+const devMode = () => process.argv.includes('--dev') || !!process.env.LAZYFISH_DEV_URL || process.env.LAZYFISH_DEV === '1'
+
 export type BackendMessage = { type: string; id?: number; [key: string]: unknown }
 
 interface Pending {
@@ -35,6 +38,7 @@ export class Backend extends EventEmitter {
     const exeOk = fs.existsSync(this.paths.compiledExe)
     const useExe = this.paths.packaged || mode === 'exe' || (mode === 'auto' && exeOk)
     const args = ['--ipc', `--data=${this.paths.dirs.data}`]
+    if (devMode()) args.push('--dev')
     if (useExe) {
       return { cmd: this.paths.compiledExe, args, cwd: this.paths.dirs.compiled, kind: 'exe' as const }
     }
@@ -61,7 +65,7 @@ export class Backend extends EventEmitter {
       return
     }
     this.setState('starting')
-    const child = spawn(cmd, args, { cwd, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
+    const child = spawn(cmd, args, { cwd, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: !devMode() })
     this.child = child
     this.kind = kind
 

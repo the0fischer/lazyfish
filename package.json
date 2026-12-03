@@ -1,6 +1,6 @@
 {
   "name": "lazyfish-root",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "private": false,
   "license": "UNLICENSED",
   "description": "LazyFish monorepo: Electron + React UI (app/) and AutoHotkey backend (backend/)",
@@ -11,6 +11,7 @@
     "build": "node tools/build.js",
     "build:compiled": "node tools/build.js --compile",
     "build:dir": "node tools/build.js --dir",
+    "zip": "node tools/zip-release.js",
     "compile-backend": "node tools/compile-backend.js",
     "fetch-ahk": "node tools/fetch-ahk.js",
     "schema": "node tools/gen-schema.js",

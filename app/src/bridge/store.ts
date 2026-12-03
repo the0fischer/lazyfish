@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { AppInfo, BackendEvent, BackendState, ConnectionState, SettingValue } from '../types/lazyfish'
+import type { AppInfo, BackendEvent, BackendState, ConnectionState, SettingValue, UpdateState } from '../types/lazyfish'
 
 interface BackendStore {
   connection: ConnectionState
@@ -9,6 +9,7 @@ interface BackendStore {
   notice: string
   /** null until the first check */
   roblox: boolean | null
+  update: UpdateState | null
   info: AppInfo | null
   clearNotice: () => void
   init: () => () => void
@@ -26,6 +27,7 @@ export const useBackendStore = create<BackendStore>((set, get) => ({
   status: 'Idle',
   notice: '',
   roblox: null,
+  update: null,
   info: null,
 
   clearNotice: () => set({ notice: '' }),
@@ -59,7 +61,7 @@ export const useBackendStore = create<BackendStore>((set, get) => ({
 
   init: () => {
     // The event may have fired before we subscribed, so also take Roblox's state from info.
-    void window.lazyfish.info().then((info) => set((s) => ({ info, roblox: s.roblox ?? info.roblox })))
+    void window.lazyfish.info().then((info) => set((s) => ({ info, roblox: s.roblox ?? info.roblox, update: s.update ?? info.update })))
     const off = window.lazyfish.onEvent((msg: BackendEvent) => {
       switch (msg.type) {
         case 'backend':
@@ -80,6 +82,9 @@ export const useBackendStore = create<BackendStore>((set, get) => ({
           break
         case 'roblox':
           set({ roblox: msg.open })
+          break
+        case 'update':
+          set({ update: { version: msg.version, stage: msg.stage, percent: msg.percent, error: msg.error } })
           break
       }
     })

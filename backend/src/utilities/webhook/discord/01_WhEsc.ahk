@@ -46,10 +46,42 @@ WhPost(json) {
 		req.Open("POST", WebhookURL, false)
 		req.SetRequestHeader("Content-Type", "application/json; charset=utf-8")
 		req.Send(json)
+		; Discord answers 204 on success, 404 for a deleted/invalid webhook
+		return (req.Status >= 200 and req.Status < 300)
 		}
 	catch e
 		return false
-	return true
+}
+
+; Backs the UI's "Send test message": sends regardless of the on/off switch and reports a rejected URL as an error.
+; A GET on a webhook URL is answered by Discord (200 valid / 404 gone) without posting anything, so it validates before the async send.
+WhCheck() {
+	global WebhookURL
+	if (InStr(WebhookURL, "discord") = 0)
+		return false
+	try
+		{
+		req := ComObjCreate("WinHttp.WinHttpRequest.5.1")
+		req.SetTimeouts(4000, 4000, 4000, 6000)
+		req.Open("GET", WebhookURL, false)
+		req.Send()
+		return (req.Status >= 200 and req.Status < 300)
+		}
+	catch e
+		return false
+}
+
+WhTest() {
+	global WebhookURL, WebhookShot
+	if (WebhookURL = "")
+		return {type: "error", error: "no webhook URL set"}
+	if (!WhCheck())
+		return {type: "error", error: "Discord rejected the webhook URL or could not be reached"}
+	plain := WhBuildJson("Test message", "LazyFish can reach this webhook.", 16764721, WhCommonFields(), "LazyFish")
+	cf := WhCommonFields() . "," . WhField("Level", "@@LEVEL@@", true) . "," . WhField("Money", "@@MONEY@@", true)
+	if (!WhSendShot(WhBuildJson("Test message", "LazyFish can reach this webhook.", 16764721, cf, "LazyFish", WebhookShot ? "shot.jpg" : ""), plain, WebhookShot))
+		WhPost(plain)
+	return {type: "ack", action: "webhook.test"}
 }
 
 WhTick:
@@ -72,7 +104,7 @@ if (WebhookOnAlert and !WhStalled and WebhookStallMin >= 1)
 return
 
 
-WhSendShot(json, fallback := "") {
+WhSendShot(json, fallback := "", attach := true) {
 	global WebhookURL
 	if (WebhookURL = "")
 		return false
@@ -82,39 +114,38 @@ WhSendShot(json, fallback := "") {
 	stamp := A_TickCount
 	jf := A_Temp . "\lazyfish_wh_" . stamp . ".json"
 	pf := A_Temp . "\lazyfish_shot_" . stamp . ".jpg"
+	nf := A_Temp . "\lazyfish_shot_" . stamp . ".png"
 	sf := A_Temp . "\lazyfish_shot_" . stamp . ".ps1"
 	FileDelete, %jf%
 	FileAppend, % json, %jf%, UTF-8-RAW
 	if (!FileExist(jf))
 		return false
-	sw := A_ScreenWidth
-	sh := A_ScreenHeight
-	tw := sw // 2
-	if (tw > 1280)
-		tw := 1280
-	if (tw < 640)
-		tw := 640
-	th := Round(sh * tw / sw)
-	ps := "Add-Type -AssemblyName System.Drawing`n"
+	ps := WhStatsPs() . "`n"
 	ps .= "$ErrorActionPreference='SilentlyContinue'`n"
-	ps .= "$W=" . sw . "; $H=" . sh . "; $TW=" . tw . "; $TH=" . th . "`n"
-	ps .= "$J='" . jf . "'; $P='" . pf . "'; $S='" . sf . "'`n"
+	ps .= "$J='" . jf . "'; $P='" . pf . "'; $N='" . nf . "'; $S='" . sf . "'; $A=" . (attach ? 1 : 0) . "`n"
 	ps .= "$C='" . cu . "'; $U='" . WebhookURL . "'`n"
-	ps .= "$b=New-Object System.Drawing.Bitmap $W,$H`n"
-	ps .= "$g=[System.Drawing.Graphics]::FromImage($b)`n"
-	ps .= "$g.CopyFromScreen(0,0,0,0,$b.Size)`n"
-	ps .= "$t=New-Object System.Drawing.Bitmap $TW,$TH`n"
-	ps .= "$g2=[System.Drawing.Graphics]::FromImage($t)`n"
-	ps .= "$g2.InterpolationMode='HighQualityBicubic'`n"
-	ps .= "$g2.DrawImage($b,0,0,$TW,$TH)`n"
+	; the level/money HUD is hidden during the minigame, so retry a few times before giving up
+	ps .= "for($i=0;$i -lt 3;$i++){`n"
+	ps .= "if($i){Start-Sleep 2; $b.Dispose()}`n"
+	ps .= "$b=Grab " . A_ScreenWidth . " " . A_ScreenHeight . "`n"
+	ps .= "$b.Save($N,[System.Drawing.Imaging.ImageFormat]::Png)`n"
+	ps .= "$st=Get-LfStats $N`n"
+	ps .= "if($st.Level -ne '?' -and $st.Money -ne '?'){break}`n"
+	ps .= "}`n"
+	ps .= "$body=[IO.File]::ReadAllText($J).Replace('@@LEVEL@@',$st.Level).Replace('@@MONEY@@',$st.Money)`n"
+	ps .= "[IO.File]::WriteAllText($J,$body,(New-Object Text.UTF8Encoding $false))`n"
+	ps .= "if($A){`n"
 	ps .= "$enc=[System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }`n"
 	ps .= "$ep=New-Object System.Drawing.Imaging.EncoderParameters 1`n"
-	ps .= "$ep.Param[0]=New-Object System.Drawing.Imaging.EncoderParameter -ArgumentList ([System.Drawing.Imaging.Encoder]::Quality), ([long]70)`n"
-	ps .= "$t.Save($P,$enc,$ep)`n"
-	ps .= "$g.Dispose(); $g2.Dispose(); $b.Dispose(); $t.Dispose()`n"
+	ps .= "$ep.Param[0]=New-Object System.Drawing.Imaging.EncoderParameter -ArgumentList ([System.Drawing.Imaging.Encoder]::Quality), ([long]75)`n"
+	ps .= "$b.Save($P,$enc,$ep)`n"
 	ps .= "$ca=@('-s','-m','30','-F',""payload_json=<$J"",'-F',""files[0]=@$P;filename=shot.jpg"",$U)`n"
+	ps .= "}else{`n"
+	ps .= "$ca=@('-s','-m','30','-H','Content-Type: application/json','--data-binary',""@$J"",$U)`n"
+	ps .= "}`n"
+	ps .= "$b.Dispose()`n"
 	ps .= "& $C @ca`n"
-	ps .= "Remove-Item $J,$P,$S -Force -ErrorAction SilentlyContinue`n"
+	ps .= "Remove-Item $J,$P,$N,$S -Force -ErrorAction SilentlyContinue`n"
 	FileDelete, %sf%
 	FileAppend, % ps, %sf%, UTF-8-RAW
 	if (!FileExist(sf))

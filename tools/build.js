@@ -37,6 +37,7 @@ fs.mkdirSync(out, { recursive: true })
 fs.renameSync(rel('build', 'electron', 'win-unpacked'), path.join(out, 'packages'))
 fs.copyFileSync(backendExe, path.join(out, 'LazyFishBackend.exe'))
 fs.copyFileSync(rel('config', 'app.json'), path.join(out, 'config.json'))
+fs.copyFileSync(rel('LICENSE'), path.join(out, 'LICENSE'))
 const c = toolsConfig().compile
 run(rel(c.ahk2exe), ['/in', rel('tools', 'launcher.ahk'), '/out', path.join(out, 'LazyFish.exe'), '/bin', rel(c.bin), '/icon', rel(c.icon)])
 log(`done -> ${out}`)

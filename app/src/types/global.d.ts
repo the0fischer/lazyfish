@@ -9,6 +9,7 @@ declare global {
       request: (type: string, payload?: Record<string, unknown>) => Promise<Reply>
       joinDiscord: () => Promise<void>
       openGithub: () => Promise<void>
+      installUpdate: () => Promise<void>
       info: () => Promise<AppInfo>
       openDataFolder: () => Promise<string>
       windowControl: (action: 'minimize' | 'close' | 'top' | 'untop') => void

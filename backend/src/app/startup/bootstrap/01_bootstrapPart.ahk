@@ -3,7 +3,7 @@
 #SingleInstance Force
 #MaxThreadsPerHotkey 2
 
-DFBetaVersion := "1.3.1"
+DFBetaVersion := "1.3.2"
 
 setkeydelay, -1
 setmousedelay, -1
@@ -22,14 +22,19 @@ LineHitsFn()
 
 
 IpcMode := false
+DevMode := false
 DataDir := A_ScriptDir . "\..\data"
 for ai, av in A_Args
 	{
 	if (av = "--ipc")
 		IpcMode := true
+	else if (av = "--dev")
+		DevMode := true
 	else if (SubStr(av, 1, 7) = "--data=")
 		DataDir := SubStr(av, 8)
 	}
+if (DevMode)
+	DevConsoleOpen()
 if !InStr(FileExist(DataDir), "D")
 	FileCreateDir, %DataDir%
 ProfilesDir := DataDir . "\Profiles"

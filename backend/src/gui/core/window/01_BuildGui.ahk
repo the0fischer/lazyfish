@@ -137,5 +137,5 @@ Gui, Add, Button, x%bx% y%by% w65 h20 -Wrap gStopMacro, % "Stop (" . ExitKey . "
 SkinVerW := 34
 bx := OX + 494 - SkinVerW
 by := OY + 264
-Gui, Add, Text, x%bx% y%by% w%SkinVerW% h15 HwndhVer, v1.3.1
+Gui, Add, Text, x%bx% y%by% w%SkinVerW% h15 HwndhVer, v1.3.2
 SpecialBrushes[hVer] := {brush: hBrushFace, text: ColorTextBGR}

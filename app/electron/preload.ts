@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('lazyfish', {
     ipcRenderer.invoke('lf:request', type, payload),
   joinDiscord: () => ipcRenderer.invoke('lf:discord'),
   openGithub: () => ipcRenderer.invoke('lf:github'),
+  installUpdate: () => ipcRenderer.invoke('lf:installUpdate'),
   info: () => ipcRenderer.invoke('lf:info'),
   openDataFolder: () => ipcRenderer.invoke('lf:openData'),
   windowControl: (action: 'minimize' | 'close' | 'top' | 'untop') => ipcRenderer.send('lf:window', action),

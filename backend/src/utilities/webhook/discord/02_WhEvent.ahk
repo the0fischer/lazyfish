@@ -4,7 +4,7 @@ WhEvent(kind, detail := "") {
 	if (!WebhookOn or WebhookURL = "")
 		return
 	if (kind = "start")
-		j := WhBuildJson("Macro started", "", 3066993, WhCommonFields(), "LazyFish")
+		j := WhBuildJson("Macro started", "", 16764721, WhCommonFields(), "LazyFish")
 	else if (kind = "stop")
 		{
 		if (!WebhookOnAlert)
@@ -15,32 +15,31 @@ WhEvent(kind, detail := "") {
 		{
 		if (!WebhookOnAlert)
 			return
-		j := WhBuildJson("No fish caught recently", "The macro is running but has not landed a fish for a while.", 15844367, WhCommonFields(), "LazyFish")
+		j := WhBuildJson("No fish caught recently", "The macro is running but has not landed a fish for a while.", 16764721, WhCommonFields(), "LazyFish")
 		if (WebhookShot)
 			{
 			cf := WhCommonFields()
-			WhSendShot(WhBuildJson("No fish caught recently", "The macro is running but has not landed a fish for a while.", 15844367, cf, "LazyFish", "shot.jpg"), j)
+			WhSendShot(WhBuildJson("No fish caught recently", "The macro is running but has not landed a fish for a while.", 16764721, cf, "LazyFish", "shot.jpg"), j)
 			return
 			}
 		}
 	else if (kind = "summary")
 		{
-		j := WhBuildJson("Status report", "", 3447003, WhCommonFields(), "LazyFish")
-		if (WebhookShot)
-			{
-			cf := WhCommonFields()
-			WhSendShot(WhBuildJson("Status report", "", 3447003, cf, "LazyFish", "shot.jpg"), j)
-			return
-			}
+		; always grabs the screen to read level/money; the picture itself is only attached when WebhookShot is on
+		j := WhBuildJson("Status report", "", 16764721, WhCommonFields(), "LazyFish")
+		cf := WhCommonFields() . "," . WhField("Level", "@@LEVEL@@", true) . "," . WhField("Money", "@@MONEY@@", true)
+		if (!WhSendShot(WhBuildJson("Status report", "", 16764721, cf, "LazyFish", WebhookShot ? "shot.jpg" : ""), j, WebhookShot))
+			WhSendAsync(j)
+		return
 		}
 	else if (kind = "catch")
-		j := WhBuildJson("Fish caught", "", 10181046, WhCommonFields(), "LazyFish")
+		j := WhBuildJson("Fish caught", "", 16764721, WhCommonFields(), "LazyFish")
 	else if (kind = "totem")
-		j := WhBuildJson("Totem used", detail, 15105570, WhCommonFields(), "LazyFish")
+		j := WhBuildJson("Totem used", detail, 16764721, WhCommonFields(), "LazyFish")
 	else if (kind = "aquarium")
-		j := WhBuildJson("Aquarium", detail, 1752220, WhCommonFields(), "LazyFish")
+		j := WhBuildJson("Aquarium", detail, 16764721, WhCommonFields(), "LazyFish")
 	else if (kind = "keeper")
-		j := WhBuildJson("Keeperbound recharge", detail, 11342935, WhCommonFields(), "LazyFish")
+		j := WhBuildJson("Keeperbound recharge", detail, 16764721, WhCommonFields(), "LazyFish")
 	else
 		return
 	WhSendAsync(j)
