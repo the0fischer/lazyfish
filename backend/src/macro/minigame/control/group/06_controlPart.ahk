@@ -58,6 +58,7 @@ else if (SpecialRod = "Pinions Aria" and NoteBias >= 100 and NoteHoldX >= 0)
 	else
 		NoteHoldX := -1
 	}
+HudAimNote := (SpecialRod = "Pinions Aria" and TargetIsNote)
 MoveHudAim(FishX)
 if (DarkFlashing)
 	{

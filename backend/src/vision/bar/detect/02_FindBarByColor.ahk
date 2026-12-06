@@ -82,7 +82,7 @@ FindBarByColor() {
 			}
 		}
 
-	if (l < 0 or r < 0 or r <= l or (r - l + 1) > CaptureW * 0.75)
+	if (l < 0 or r < 0 or r <= l or (r - l + 1) > BarMaxW())
 		{
 		LastBarL := -1
 		LastBarR := -1
@@ -172,7 +172,7 @@ MinigameVisible(minRun) {
 		return false
 	if (BarRowAgreement < 3)
 		return false
-	if (RunWidth > CaptureW * 0.75)
+	if (RunWidth > BarMaxW())
 		return false
 	return true
 }
@@ -194,4 +194,10 @@ ColStats(x, ys, ByRef m, ByRef sd) {
 	for i, l in vals
 		q += (l-m)*(l-m)
 	sd := Sqrt(q/n)
+}
+
+; Widest bar still accepted; Nates Blade's bar grows to nearly the full track.
+BarMaxW() {
+	global CaptureW, SpecialRod
+	return CaptureW * (SpecialRod = "Nates Blade" ? 0.98 : 0.75)
 }

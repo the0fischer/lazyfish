@@ -39,7 +39,12 @@ if (HudBar2Tgt >= 0)
 	}
 HudKey := Round(HudFishCur) . "|" . Round(HudBarCur) . "|" . Round(HudNoteX) . "|" . Round(HudNote2X) . "|" . Round(HudAimX)
 	. "|" . Round(RunWidth) . "|" . (HudZoneShown ? Round(MaxLeftBar) . "," . Round(MaxRightBar) : "-")
-	. "|" . Round(HudFish2Cur) . "|" . Round(HudBar2Cur) . "|" . Round(HudBar2W)
+	. "|" . Round(HudFish2Cur) . "|" . Round(HudBar2Cur) . "|" . Round(HudBar2W) . "|" . (HudAimNote ? 1 : 0)
+if (SpecialRod = "Pinions Aria")
+	{
+	Loop, %NoteAllN%
+		HudKey .= "|" . Round(NoteAllX[A_Index]) . "," . Round(NoteAllY[A_Index] / 3)
+	}
 if (!HudDirty and HudKey = HudLastKey)
 	return
 HudLastKey := HudKey

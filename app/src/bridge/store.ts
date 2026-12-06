@@ -44,10 +44,9 @@ export const useBackendStore = create<BackendStore>((set, get) => ({
     const cur = get().state
     if (cur) set({ state: { ...cur, settings: { ...cur.settings, [key]: value } } })
     const r = await window.lazyfish.request('set', { key, value })
-    if (r.type === 'error') {
-      set({ notice: String((r as { error?: string }).error ?? 'error') })
-      await get().refresh()
-    }
+    if (r.type === 'error') set({ notice: String((r as { error?: string }).error ?? 'error') })
+    // an error resets the optimistic value; a rod change also loads its colours and mode
+    if (r.type === 'error' || key === 'SpecialRod') await get().refresh()
   },
 
   action: async (type) => {

@@ -73,7 +73,7 @@ export function BottomBar() {
         <button title="LazyFish on GitHub" onClick={() => void window.lazyfish.openGithub()} className="p-0">
           <Img name="github" className="size-[16px]" />
         </button>
-        <span className="text-[10px] text-mute">v{state?.version ?? '1.3.2'}</span>
+        <span className="text-[10px] text-mute">v{state?.version ?? '1.3.3'}</span>
       </div>
     </footer>
   )

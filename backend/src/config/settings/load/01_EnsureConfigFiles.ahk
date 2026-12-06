@@ -137,7 +137,7 @@ ProfFieldOk(type, ByRef val) {
 		{
 		if (val = "Pinion Aria")
 			val := "Pinions Aria"
-		return (val = "None" or val = "Pinions Aria" or val = "Requiem" or val = "Darkheart" or val = "Bellona's Waraxe" or val = "Dreambreaker" or val = "Tranquility" or val = "Noiseform" or val = "Verdant Oath" or val = "Lullaby" or val = "Castbound" or val = "Remembrance" or val = "MiguRod" or val = "Halibut Harpoon" or val = "Splitbranch Twig" or val = "Astraenus Serenade" or val = "Tryhard Rod" or val = "Chasm Stalker" or val = "Stellarwave Melody" or val = "Black Fairy" or val = "Recordbreaker" or val = "Xorcist")
+		return (val = "None" or val = "Pinions Aria" or val = "Requiem" or val = "Darkheart" or val = "Bellona's Waraxe" or val = "Dreambreaker" or val = "Tranquility" or val = "Noiseform" or val = "Verdant Oath" or val = "Lullaby" or val = "Castbound" or val = "Remembrance" or val = "MiguRod" or val = "Halibut Harpoon" or val = "Splitbranch Twig" or val = "Astraenus Serenade" or val = "Tryhard Rod" or val = "Chasm Stalker" or val = "Stellarwave Melody" or val = "Black Fairy" or val = "Recordbreaker" or val = "Xorcist" or val = "Ruinous Oath" or val = "Nates Blade")
 		}
 	if (type = "remembrancemode")
 		return (val = "Living" or val = "Departed")

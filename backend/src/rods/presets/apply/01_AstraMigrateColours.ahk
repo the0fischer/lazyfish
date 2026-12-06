@@ -53,7 +53,7 @@ NoRodSets := [ ["0x0C4125","0x33A95F"]                                          
 	, ["0xFFFFFF","0x474747"], ["0xFFFFFF","0xB5B5B5"]                                  ; Remembrance
 	, ["0xF9D9D4,0xFAD6CE,0xF9D4C7,0xF9D2C4,0xF8D0B7","0xE9B681,0xE0A66F,0xD1935B"]   ; MiguRod
 	, ["0x434B5B","0xD55E6B,0xBD4D5A,0xA53C49,0x8E2B38,0x761A27,0x5E0916"]
-	, ["0x434B5B,0x555E75,0x4B5365,0x787882,0x70536B,0x5F5B73,0x454757","0xD55E6B,0xBD4D5A,0xA53C49,0x8E2B38,0x761A27,0x5E0916,0xCE4052,0x80465A,0xAE6278,0xBA5E6E,0xDE7C7E,0xBE6C84"], ["0x434B5B","0x9E3030,0xDF6E6E,0xDC4A4A,0x661212,0x571A1A,0x7A3C3C,0x792929,0x380A0A"] ]
+	, ["0x434B5B,0x555E75,0x4B5365,0x787882,0x70536B,0x5F5B73,0x454757","0xD55E6B,0xBD4D5A,0xA53C49,0x8E2B38,0x761A27,0x5E0916,0xCE4052,0x80465A,0xAE6278,0xBA5E6E,0xDE7C7E,0xBE6C84"], ["0x434B5B","0x9E3030,0xDF6E6E,0xDC4A4A,0x661212,0x571A1A,0x7A3C3C,0x792929,0x380A0A"], ["0x434B5B","0xFFFFFF,0xFFE0E0,0xFFC0C0,0xFFA0A0,0xFF8080,0xFF6060,0xFF4040,0xFF2020,0xFF0000"], ["0xFFDB3D","0xB22626,0xB12626,0xB02727,0xAF2727"] ]
 NoRodHit := false
 for i, s in NoRodSets
 	{
@@ -123,6 +123,36 @@ BarRightColor := "0xE9B681,0xE0A66F,0xD1935B"
 BarColorTolerance := 14
 FishColor := "0xF9D9D4,0xFAD6CE,0xF9D4C7,0xF9D2C4,0xF8D0B7"
 FishBarColorTolerance := 10
+GuiControl, 1:, BarLeftColor, %BarLeftColor%
+GuiControl, 1:, BarRightColor, %BarRightColor%
+GuiControl, 1:, BarColorTolerance, %BarColorTolerance%
+GuiControl, 1:, FishColor, %FishColor%
+GuiControl, 1:, FishBarColorTolerance, %FishBarColorTolerance%
+gosub, RefreshSwatches
+return
+
+ApplyRuinousOathPreset:
+; the bar shrinks and fades from white to red (ends pure red 0xFF0000; mid-fade is ~0xFD2323) during the minigame, so match the whole gradient
+FishColor := "0x434B5B"
+BarLeftColor := "0xFFFFFF,0xFFE0E0,0xFFC0C0,0xFFA0A0,0xFF8080,0xFF6060,0xFF4040,0xFF2020,0xFF0000"
+BarRightColor := BarLeftColor
+BarColorTolerance := 10
+FishBarColorTolerance := 6
+GuiControl, 1:, BarLeftColor, %BarLeftColor%
+GuiControl, 1:, BarRightColor, %BarRightColor%
+GuiControl, 1:, BarColorTolerance, %BarColorTolerance%
+GuiControl, 1:, FishColor, %FishColor%
+GuiControl, 1:, FishBarColorTolerance, %FishBarColorTolerance%
+gosub, RefreshSwatches
+return
+
+ApplyNatesBladePreset:
+; the bar is a flat red (0xAF2727-0xB22626) that grows while it is on the fish; the fish is yellow
+FishColor := "0xFFDB3D"
+BarLeftColor := "0xB22626,0xB12626,0xB02727,0xAF2727"
+BarRightColor := BarLeftColor
+BarColorTolerance := 10
+FishBarColorTolerance := 8
 GuiControl, 1:, BarLeftColor, %BarLeftColor%
 GuiControl, 1:, BarRightColor, %BarRightColor%
 GuiControl, 1:, BarColorTolerance, %BarColorTolerance%

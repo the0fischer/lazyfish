@@ -37,6 +37,30 @@ function useFlash(base: string): [string, (t: string) => void] {
   ]
 }
 
+function Stats() {
+  const [s, setS] = useState({ level: '?', money: '?' })
+  useEffect(() => {
+    const load = async () => {
+      // the backend's JSON may send a numeric-looking level (1052) as a number
+      const r = (await window.lazyfish.request('stats.get')) as { level?: string | number; money?: string | number }
+      if (r.level !== undefined && r.money !== undefined) setS({ level: String(r.level), money: String(r.money) })
+    }
+    void load()
+    const t = window.setInterval(load, 15000)
+    return () => window.clearInterval(t)
+  }, [])
+  return (
+    <Box icon="ti-detect" title="Statistics">
+      <Row label="Level">{s.level}</Row>
+      <Row label="Money">{s.money}</Row>
+      <p className="w-full text-[10px] text-mute">
+        Read from the screen once a minute while Roblox is open; this only refreshes every minute. The last
+        value is kept when it can't be read.
+      </p>
+    </Box>
+  )
+}
+
 export default function Profiles() {
   const { state, action, selectProfile, refresh } = useBackendStore()
   const profiles = state?.profiles ?? []
@@ -89,6 +113,7 @@ export default function Profiles() {
 
   return (
     <>
+      <Stats />
       <Box icon="ti-prof-1" title="Profile">
         <Row label="Active profile">
           <Select

@@ -142,6 +142,8 @@ IpcHandle(line) {
 		}
 	else if (t = "webhook.test")
 		IpcReply(msg, WhTest())
+	else if (t = "stats.get")
+		IpcReply(msg, WhStatsCached())
 	else if (t = "profile.select")
 		IpcReply(msg, IpcProfileSelect(msg.name))
 	else if (t = "start" or t = "stop" or t = "toggle" or t = "save" or t = "reload" or t = "quit")
@@ -221,7 +223,10 @@ IpcSet(key, value) {
 	else
 		IpcSetVar(key, key = "WebhookURL" ? Trim(value) : value)
 	if (key = "SpecialRod")
+		{
 		XorLog("set SpecialRod=[" . value . "] now=[" . IpcGetVar("SpecialRod") . "]")
+		gosub, SpecialRodPreset
+		}
 	if (isExtra)
 		{
 		d := IpcExtra[key]

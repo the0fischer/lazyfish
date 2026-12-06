@@ -1,7 +1,7 @@
 const backendRequests = new Set([
   'hello', 'ping', 'getState', 'set', 'setMany', 'profile.select', 'profile.new', 'profile.duplicate', 'profile.delete',
   'start', 'stop', 'toggle', 'save', 'reload', 'quit', 'keeper.pick', 'webhook.test', 'detect.start', 'detect.stop',
-  'picker.start', 'code.import', 'code.export', 'undo',
+  'picker.start', 'code.import', 'code.export', 'undo', 'stats.get',
 ])
 
 export function validProfileName(value: unknown): value is string {

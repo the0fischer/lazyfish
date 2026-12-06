@@ -1,4 +1,4 @@
-; LazyFish BETA 1.3.2 -- entry point. Modules are included in original source order.
+; LazyFish BETA 1.3.3 -- entry point. Modules are included in original source order.
 
 #Include %A_ScriptDir%\src\app\startup\bootstrap\01_bootstrapPart.ahk
 #Include %A_ScriptDir%\src\app\startup\state\_index.ahk

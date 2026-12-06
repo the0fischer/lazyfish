@@ -136,6 +136,8 @@ BelOK := [false,false]
 DutyAvg := 0.5
 DarkAcc := 0
 settimer, HotkeyWatch, 500
+settimer, StatsTick, 60000
+settimer, StatsFirst, -6000
 
 Hotkey, % "$" . StartStopKey, HotkeyToggle, Off
 Hotkey, % "$" . ReloadKey, HotkeyReload, Off

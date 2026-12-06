@@ -3,6 +3,7 @@ HudRender() {
 	global pHudGfx, pHudBmp, hHudDC, hHudGui, HudSurfW, HudSurfH, HudGpOk, HudBuilt
 	global HudAimX, HudFishCur, HudBarCur, HudNoteX, HudNote2X, HudZoneShown, HudFish2Cur, HudBar2Cur, HudBar2W, TrackLeft, TrackRight
 	global FishBarLeft, FishBarRight, MaxLeftBar, MaxRightBar, RunWidth, WhiteBarSize
+	global SpecialRod, HudAimNote, NoteAllX, NoteAllY, NoteAllN, NoteOriginX, NoteOriginY, NoteH, HudPad, FishBarTooltipHeight
 	bx := -1
 	bw := -1
 	if (!HudBuilt or !HudGpOk or !pHudGfx)
@@ -14,7 +15,7 @@ HudRender() {
 	DllCall("gdiplus\GdipGraphicsClear", "Ptr", pHudGfx, "UInt", 0x00000000)
 	DllCall("gdiplus\GdipSetCompositingMode", "Ptr", pHudGfx, "Int", 0)
 
-	trY := 22
+	trY := 22 + HudPad
 	trH := 16
 	trR := trH / 2
 
@@ -37,7 +38,47 @@ HudRender() {
 		HudRoundRect(nx - 1, trY + 2, 2, trH - 4, 1, 0xFFBBBBBB)
 		}
 
-	if (HudAimX >= 0)
+	; Pinions Aria: every tracked note drops toward the track; the one being chased is highlighted
+	hit := -1
+	if (SpecialRod = "Pinions Aria" and NoteAllN > 0)
+		{
+		if (HudAimNote and HudAimX >= 0)
+			{
+			best := 70
+			Loop, %NoteAllN%
+				{
+				d := Abs(NoteOriginX + NoteAllX[A_Index] - HudAimX)
+				if (d < best)
+					{
+					best := d
+					hit := A_Index
+					}
+				}
+			}
+		Loop, %NoteAllN%
+			{
+			nx := Min(Max(Round(NoteOriginX + NoteAllX[A_Index] - TrackLeft), 0), W)
+			; the window is taller than the track by HudPad, so ny is where the note really is on screen
+			ny := Min(Max(NoteOriginY + NoteAllY[A_Index] + 6 - (Round(FishBarTooltipHeight) - 24 - HudPad), 4), trY - 2)
+			if (A_Index = hit)
+				{
+				HudRoundRect(nx - 1.5, ny, 3, trY - ny, 1, 0xAAFFCF31)
+				HudDot(nx, ny, 6, 0xFFFFCF31)
+				}
+			else
+				{
+				HudRoundRect(nx - 0.5, ny, 1, trY - ny, 0.5, 0x66C8D2E6)
+				HudDot(nx, ny, 4, 0xCCC8D2E6)
+				}
+			}
+		}
+	if (HudAimX >= 0 and HudAimNote)
+		{
+		ax := Min(Max(HudAimX - TrackLeft, 0), W)
+		HudRoundOutline(ax - 8, trY + (trH / 2) - 8, 16, 16, 8, 0xFFFFCF31, 2)
+		HudDot(ax, trY + (trH / 2), 4, 0xFFFFCF31)
+		}
+	else if (HudAimX >= 0)
 		HudFishDraw(Min(Max(HudAimX - TrackLeft, 0), W), trY - 2, 0.034, 0xFFFFCF31)
 	if (HudBarCur >= 0)
 		{
@@ -120,6 +161,14 @@ B,150.1,170.1,164.4,155.3,180.6,141.6
 Z
 E,416,256,32
 )"
+}
+
+; filled circle centred on (cx, cy)
+HudDot(cx, cy, r, argb) {
+	global pHudGfx
+	DllCall("gdiplus\GdipCreateSolidFill", "UInt", argb, "Ptr*", br)
+	DllCall("gdiplus\GdipFillEllipse", "Ptr", pHudGfx, "Ptr", br, "Float", cx - r, "Float", cy - r, "Float", r * 2, "Float", r * 2)
+	DllCall("gdiplus\GdipDeleteBrush", "Ptr", br)
 }
 
 ; X with rounded ends (round pen caps); r = half size
@@ -256,14 +305,19 @@ if (!HudBuilt)
 HudNeedW := Round(TrackRight - TrackLeft)
 if (HudNeedW < 40)
 	HudNeedW := 40
-if (HudNeedW != HudSurfW or !HudGpOk)
+; Pinions Aria: extend the window upward to the top of the note region so each tracked note's drop lane can be drawn
+HudPad := 0
+if (SpecialRod = "Pinions Aria")
+	HudPad := Min(Max(Round(FishBarTooltipHeight) - 24 - NoteOriginY, 0), 800)
+HudH := 49 + HudPad
+if (HudNeedW != HudSurfW or HudH != HudSurfH or !HudGpOk)
 	{
 	HudW := HudNeedW
 	HudGpOk := HudSurfaceMake(HudW, HudH)
 	}
 RobloxClientRect(RobloxHwnd, HudRX, HudRY)
 HudX := HudRX + Round(TrackLeft)
-HudY := HudRY + Round(FishBarTooltipHeight) - 24
+HudY := HudRY + Round(FishBarTooltipHeight) - 24 - HudPad
 Gui, Hud:Show, x%HudX% y%HudY% w%HudW% h%HudH% NoActivate
 HudDirty := true
 HudLastKey := ""

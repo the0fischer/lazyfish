@@ -31,6 +31,14 @@ return
 
 SpecialRodChanged:
 GuiControlGet, SpecialRod, 1:, SpecialRod
+gosub, SpecialRodPreset
+TargetSection := "Minigame"
+gosub, ShowSection
+gosub, QueueAutoSave
+return
+
+; Mode + recommended colours for the chosen rod; also run by the Electron UI's "set SpecialRod" (ipc/02_Ipc.ahk).
+SpecialRodPreset:
 if (SpecialRod = "Requiem" or SpecialRod = "Darkheart" or SpecialRod = "Lullaby"
 	or SpecialRod = "Verdant Oath" or SpecialRod = "Black Fairy")
 	ControlMode := "Lines"
@@ -51,8 +59,9 @@ if (SpecialRod = "Recordbreaker")
 	gosub, ApplyRecordbreakerPreset
 if (SpecialRod = "Verdant Oath")
 	gosub, ApplyVerdantOathPreset
+if (SpecialRod = "Nates Blade")
+	gosub, ApplyNatesBladePreset
+if (SpecialRod = "Ruinous Oath")
+	gosub, ApplyRuinousOathPreset
 gosub, RefreshControlModes
-TargetSection := "Minigame"
-gosub, ShowSection
-gosub, QueueAutoSave
 return

@@ -26,6 +26,8 @@ const RODS = [
   'Black Fairy',
   'Recordbreaker',
   'Xorcist',
+  'Ruinous Oath',
+  'Nates Blade',
 ]
 
 const ROD_HELP =
